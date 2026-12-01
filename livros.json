@@ -5,14 +5,11 @@
     "autor": "James Clear",
     "trecho": "Troque este texto pelo trecho que você postou no feed.",
     "capa": "capas/habitos-atomicos.jpg",
-    "link":  "https://link.amazon/B0elwslv7",
-    "categorias": [
-      "favoritos",
-      "indicacoes"
-    ],
+    "link": "https://link.amazon/B0elwslv7",
+    "categorias": ["favoritos", "indicacoes"],
     "data": "2026-12-01"
   },
-    {
+  {
     "id": "a-psicologia-financeira",
     "titulo": "A Psicologia Financeira",
     "autor": "Morgan Housel",
@@ -23,28 +20,23 @@
     "data": "2026-12-01"
   },
   {
-    "id": "o-poder-do-habito",
-    "titulo": "O Poder do Hábito",
-    "autor": "Charles Duhigg",
+    "id": "a-sutil-arte-de-ligar-o-foda-se",
+    "titulo": "A Sutil Arte de Ligar o F*da-se",
+    "autor": "Mark Manson",
     "trecho": "Troque este texto pelo trecho que você postou no feed.",
-    "capa": "",
-    "link": "https://www.amazon.com.br/s?k=o+poder+do+habito",
-    "categorias": [
-      "indicacoes"
-    ],
-    "data": "2026-11-20"
+    "capa": "capas/a-sutil-arte-de-ligar-o-foda-se.jpg",
+    "link": "https://link.amazon/B0eH2bjZr",
+    "categorias": ["indicacoes"],
+    "data": "2026-12-01"
   },
   {
-    "id": "mindset",
-    "titulo": "Mindset",
-    "autor": "Carol S. Dweck",
+    "id": "mais-esperto-que-o-diabo",
+    "titulo": "Mais Esperto que o Diabo",
+    "autor": "Napoleon Hill",
     "trecho": "Troque este texto pelo trecho que você postou no feed.",
-    "capa": "",
-    "link": "https://www.amazon.com.br/s?k=mindset+carol+dweck",
-    "categorias": [
-      "favoritos",
-      "ofertas"
-    ],
-    "data": "2026-11-15"
+    "capa": "capas/mais-esperto-que-o-diabo.jpg",
+    "link": "https://link.amazon/B05uyEyV3",
+    "categorias": ["indicacoes"],
+    "data": "2026-12-01"
   }
 ]
