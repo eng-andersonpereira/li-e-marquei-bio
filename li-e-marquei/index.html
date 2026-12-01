@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Li e Marquei | Livros e Reflexões</title>
+  <meta name="description" content="Trechos que marcam. Livros que transformam. Encontre sua próxima leitura.">
+  <meta name="theme-color" content="#F2E8D5">
+
+  <!-- Pré-visualização quando o link é compartilhado -->
+  <meta property="og:title" content="Li e Marquei | Livros e Reflexões">
+  <meta property="og:description" content="Encontre o livro de cada trecho que foi pro feed.">
+  <meta property="og:image" content="img/logo.png">
+  <link rel="icon" href="img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Barra fixa no topo (aparece com efeito de vidro ao rolar) -->
+  <header class="barra" id="barra">
+    <a class="marca" href="#topo">
+      <img src="img/logo.png" alt="" width="34" height="34">
+      <span>Li e Marquei</span>
+    </a>
+    <a class="insta" href="https://www.instagram.com/liemarqueioficial/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+    </a>
+  </header>
+
+  <main class="wrap" id="topo">
+
+    <!-- 2. Hero: logo com anel dourado girando, título e contador -->
+    <section class="hero">
+      <div class="anel"><img class="logo" src="img/logo.png" alt="Logo Li e Marquei" width="112" height="112"></div>
+      <h1>Trechos que marcam.<br><em>Livros que transformam.</em></h1>
+      <p class="sub">Viu um trecho no feed? O livro está aqui.</p>
+      <p class="contador" id="contador"></p>
+    </section>
+
+    <!-- 3. Trechos passando sozinhos (montado pelo script.js) -->
+    <section class="ticker reveal" id="ticker" aria-live="polite"></section>
+
+    <!-- 4. Livro em destaque: o mais recente, em 3D -->
+    <section class="destaque-livro reveal" id="destaque"></section>
+
+    <!-- 5. Filtros (destaques do Instagram) + busca, grudam no topo ao rolar -->
+    <div class="filtros" id="filtros">
+      <nav class="chips" id="chips" aria-label="Filtrar livros"></nav>
+      <label class="busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar livro, autor ou trecho…" aria-label="Buscar livro">
+      </label>
+    </div>
+
+    <!-- 6. Estante: grade com todos os livros -->
+    <h2 class="titulo-secao">A estante</h2>
+    <ul class="grade" id="grade"></ul>
+    <p class="aviso" id="aviso" hidden></p>
+
+    <footer class="rodape">
+      <p>Como associado da Amazon, o Li e Marquei recebe uma comissão pelas compras qualificadas feitas pelos links desta página, sem custo extra para você.</p>
+      <a href="https://www.instagram.com/liemarqueioficial/" target="_blank" rel="noopener">@liemarqueioficial</a>
+    </footer>
+  </main>
+
+  <!-- 7. Gaveta de detalhes: sobe de baixo ao tocar num livro -->
+  <dialog class="gaveta" id="gaveta" aria-labelledby="gaveta-titulo">
+    <div class="gaveta-corpo" id="gaveta-corpo"></div>
+  </dialog>
+
+  <!-- Avisinho rápido ("Link copiado!") -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

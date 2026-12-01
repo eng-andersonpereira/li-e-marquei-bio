@@ -1,0 +1,338 @@
+/* =========================================
+   1. CORES, FONTES E MEDIDAS (paleta do perfil)
+   ========================================= */
+:root {
+  --bege: #F2E8D5;
+  --bege-escuro: #e8dbc2;
+  --preto: #191919;
+  --branco: #FFFFFF;
+  --dourado: #DDBB65;
+  --dourado-escuro: #b8913a;
+  --marrom: #5a3d1e;
+  --cinza: #6b6458;
+  --linha: #e2d4b8;
+
+  --titulo: "Playfair Display", Georgia, serif;
+  --texto: "Inter", system-ui, sans-serif;
+  --sombra: 0 10px 30px rgba(90, 61, 30, .14);
+  --suave: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* =========================================
+   2. BASE
+   ========================================= */
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+
+body {
+  background-color: var(--bege);
+  /* textura leve de papel, feita com SVG (sem imagem externa) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  color: var(--preto);
+  font: 16px/1.55 var(--texto);
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 48px; }
+
+/* foco visível para quem usa teclado */
+:focus-visible { outline: 3px solid var(--dourado); outline-offset: 3px; border-radius: 8px; }
+
+/* =========================================
+   3. BARRA DO TOPO (vidro ao rolar)
+   ========================================= */
+.barra {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px max(18px, calc((100vw - 640px) / 2 + 18px));
+  transition: background .3s, box-shadow .3s, transform .4s var(--suave);
+  transform: translateY(-100%);
+}
+.barra.visivel {
+  transform: none;
+  background: rgba(242, 232, 213, .78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--linha);
+}
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font: 700 17px var(--titulo); }
+.marca img { width: 34px; height: 34px; border-radius: 50%; }
+.insta { width: 44px; height: 44px; display: grid; place-items: center; color: var(--preto); }
+.insta svg { width: 24px; height: 24px; }
+
+/* =========================================
+   4. HERO
+   ========================================= */
+.hero { position: relative; text-align: center; padding: 56px 0 28px; }
+
+/* brilho dourado desfocado atrás do logo */
+.hero::before {
+  content: ""; position: absolute; z-index: -1;
+  width: 320px; height: 320px; left: 50%; top: 10px; translate: -50% 0;
+  background: radial-gradient(circle, rgba(221, 187, 101, .45), transparent 65%);
+  filter: blur(10px);
+  animation: respira 6s ease-in-out infinite;
+}
+@keyframes respira { 50% { transform: scale(1.12); opacity: .7; } }
+
+/* anel de "story" girando em volta do logo */
+.anel {
+  width: 128px; height: 128px; margin: 0 auto; border-radius: 50%;
+  padding: 4px; position: relative; isolation: isolate;
+}
+.anel::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1;
+  background: conic-gradient(var(--dourado), var(--marrom), var(--dourado-escuro), var(--dourado));
+  animation: gira 6s linear infinite;
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+.logo { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--bege); object-fit: cover; background: var(--bege); }
+
+h1 {
+  font: 800 clamp(30px, 8vw, 46px)/1.08 var(--titulo);
+  margin: 22px 0 10px; text-wrap: balance;
+}
+h1 em { font-style: italic; font-weight: 600; color: var(--marrom); }
+.sub { color: var(--cinza); font-size: 17px; }
+
+.contador {
+  display: inline-flex; gap: 8px; align-items: center; margin-top: 16px;
+  padding: 6px 14px; border-radius: 999px; background: var(--branco);
+  font: 600 13px var(--texto); box-shadow: var(--sombra);
+}
+.contador:empty { display: none; }
+.contador b { color: var(--dourado-escuro); }
+
+/* =========================================
+   5. TICKER DE TRECHOS
+   ========================================= */
+.ticker {
+  position: relative; margin: 8px 0 28px; padding: 22px 22px 18px 58px;
+  background: var(--preto); color: var(--bege); border-radius: 20px;
+  min-height: 132px; overflow: hidden; cursor: pointer; text-align: left;
+  width: 100%; border: 0; display: block;
+}
+.ticker::before {
+  content: "“"; position: absolute; left: 16px; top: 4px;
+  font: 800 72px/1 var(--titulo); color: var(--dourado);
+}
+.ticker .frase { font: italic 600 19px/1.4 var(--titulo); transition: opacity .5s, transform .5s var(--suave); }
+.ticker .de { margin-top: 10px; font-size: 13px; color: var(--dourado); transition: opacity .5s; }
+.ticker.troca .frase { opacity: 0; transform: translateY(10px); }
+.ticker.troca .de { opacity: 0; }
+.ticker .pontos { display: flex; gap: 6px; margin-top: 14px; }
+.ticker .pontos i { width: 6px; height: 6px; border-radius: 3px; background: rgba(242, 232, 213, .3); transition: width .4s, background .4s; }
+.ticker .pontos i.on { width: 22px; background: var(--dourado); }
+
+/* =========================================
+   6. LIVRO 3D (usado no destaque e na grade)
+   ========================================= */
+.livro3d { perspective: 1200px; }
+.livro3d .corpo {
+  position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d;
+  transform: rotateY(-22deg) rotateX(4deg);
+  transition: transform .6s var(--suave);
+}
+.livro3d .frente {
+  position: absolute; inset: 0; border-radius: 3px 7px 7px 3px; overflow: hidden;
+  box-shadow: 18px 22px 30px rgba(25, 25, 25, .28);
+  transform: translateZ(10px);
+}
+.livro3d .frente img { width: 100%; height: 100%; object-fit: cover; }
+/* reflexo de luz na capa + vinco da lombada */
+.livro3d .frente::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(255,255,255,.25) 3%, transparent 8%, transparent 70%, rgba(255,255,255,.12));
+}
+/* folhas do livro (lado direito) */
+.livro3d .corpo::after {
+  content: ""; position: absolute; top: 4px; bottom: 4px; right: -9px; width: 18px;
+  transform: rotateY(90deg) translateZ(1px); transform-origin: left;
+  background: repeating-linear-gradient(90deg, #fff 0 1px, #e9e2d3 1px 2px);
+}
+/* capa desenhada quando não tem imagem */
+.capa-vazia {
+  width: 100%; height: 100%; padding: 12% 10%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(160deg, #2a2a2a, var(--preto));
+  color: var(--bege); border-left: 6px solid var(--dourado);
+}
+.capa-vazia b { font: 700 clamp(12px, 3.6vw, 18px)/1.15 var(--titulo); overflow-wrap: anywhere; }
+.capa-vazia small { font-size: 10px; color: var(--dourado); }
+
+/* =========================================
+   7. DESTAQUE (novo no feed)
+   ========================================= */
+.destaque-livro:empty { display: none; }
+.destaque-livro {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 22px; align-items: center;
+  padding: 26px 22px; margin-bottom: 30px; border-radius: 24px;
+  background: linear-gradient(135deg, var(--branco), #fbf6ec);
+  box-shadow: var(--sombra); position: relative; overflow: hidden;
+}
+.destaque-livro::after { /* faixa dourada decorativa */
+  content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(221,187,101,.35), transparent 70%);
+}
+.destaque-livro .livro3d { padding: 6px 14px 6px 0; }
+.etiqueta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 700 12px var(--texto); color: var(--marrom);
+  background: rgba(221, 187, 101, .3); padding: 4px 10px; border-radius: 999px;
+}
+.etiqueta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dourado-escuro); animation: pisca 1.6s infinite; }
+@keyframes pisca { 50% { opacity: .25; } }
+.destaque-livro h3 { font: 800 clamp(22px, 5.5vw, 30px)/1.1 var(--titulo); margin: 10px 0 4px; }
+.destaque-livro .autor { color: var(--cinza); font-size: 14px; }
+.destaque-livro .trecho { margin: 12px 0 16px; font: italic 600 16px/1.45 var(--titulo); color: var(--marrom); }
+
+/* =========================================
+   8. BOTÕES
+   ========================================= */
+.comprar {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0;
+  background: var(--preto); color: var(--bege); text-decoration: none;
+  font: 600 15px var(--texto); cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.comprar:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(25,25,25,.25); }
+/* brilho dourado passando pelo botão */
+.comprar::after {
+  content: ""; position: absolute; inset: 0; translate: -120% 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(221,187,101,.55), transparent 70%);
+  animation: brilho 3.5s ease-in-out infinite;
+}
+@keyframes brilho { 60%, 100% { translate: 120% 0; } }
+.secundario {
+  min-height: 48px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1.5px solid var(--preto); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+
+/* =========================================
+   9. FILTROS (grudam no topo)
+   ========================================= */
+.filtros {
+  position: sticky; top: 54px; z-index: 10;
+  margin: 0 -18px; padding: 10px 18px 12px;
+  background: linear-gradient(var(--bege) 80%, transparent);
+}
+.chips { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; justify-content: center; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: grid; justify-items: center; gap: 6px; background: none; border: 0; cursor: pointer; font: 500 12px var(--texto); }
+.chip .bola {
+  width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--branco); position: relative; transition: transform .25s var(--suave);
+  box-shadow: 0 0 0 2px var(--linha);
+}
+.chip svg { width: 24px; height: 24px; stroke: var(--marrom); }
+.chip:hover .bola { transform: translateY(-3px); }
+.chip[aria-pressed="true"] { font-weight: 700; }
+.chip[aria-pressed="true"] .bola { box-shadow: 0 0 0 3px var(--bege), 0 0 0 5px var(--dourado); }
+.chip .qtd {
+  position: absolute; top: -4px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--preto); color: var(--bege);
+  font: 700 11px/20px var(--texto); text-align: center;
+}
+
+.busca {
+  display: flex; align-items: center; gap: 10px; margin-top: 6px;
+  padding: 0 16px; border-radius: 999px; background: var(--branco);
+  box-shadow: 0 0 0 1px var(--linha); transition: box-shadow .2s;
+}
+.busca:focus-within { box-shadow: 0 0 0 2px var(--dourado); }
+.busca svg { width: 18px; height: 18px; color: var(--cinza); flex: none; }
+.busca input { flex: 1; border: 0; background: none; padding: 13px 0; font: 16px var(--texto); color: var(--preto); outline: none; }
+
+/* =========================================
+   10. ESTANTE (grade de livros)
+   ========================================= */
+.titulo-secao { font: 800 26px var(--titulo); margin: 18px 0 14px; }
+.grade { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 16px; }
+
+.cartao {
+  width: 100%; background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+  display: grid; gap: 12px;
+}
+.cartao .livro3d { padding: 0 14px 0 6px; }
+.cartao:hover .corpo, .cartao:focus-visible .corpo { transform: rotateY(-8deg) rotateX(2deg) translateY(-8px); }
+.cartao .nome { font: 700 16px/1.2 var(--titulo); }
+.cartao .autor { font-size: 13px; color: var(--cinza); }
+.cartao .novo { font: 700 11px var(--texto); color: var(--dourado-escuro); }
+
+.aviso { text-align: center; color: var(--cinza); padding: 32px 0; }
+
+/* =========================================
+   11. GAVETA (detalhes do livro)
+   ========================================= */
+.gaveta {
+  border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px; max-height: 92vh;
+  border-radius: 26px 26px 0 0; background: var(--bege); color: var(--preto);
+}
+.gaveta[open] { animation: sobe .45s var(--suave); }
+.gaveta::backdrop { background: rgba(25, 25, 25, .55); backdrop-filter: blur(3px); }
+@keyframes sobe { from { transform: translateY(100%); } }
+@media (min-width: 700px) { .gaveta { margin: auto; border-radius: 26px; } }
+
+.gaveta-corpo { padding: 14px 22px 28px; }
+.puxador { width: 44px; height: 5px; border-radius: 3px; background: var(--linha); margin: 0 auto 16px; }
+.fechar {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--branco); cursor: pointer; font-size: 22px; line-height: 1;
+}
+.gaveta .topo { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; align-items: end; }
+.gaveta .livro3d .corpo { transform: rotateY(-14deg); }
+.gaveta h3 { font: 800 26px/1.1 var(--titulo); }
+.gaveta .autor { color: var(--cinza); margin-top: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { font: 600 11px var(--texto); padding: 3px 10px; border-radius: 999px; background: var(--branco); }
+.gaveta blockquote {
+  margin: 22px 0; padding: 18px 20px; border-radius: 16px; background: var(--branco);
+  font: italic 600 18px/1.45 var(--titulo); color: var(--marrom); border-left: 4px solid var(--dourado);
+}
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.acoes .comprar { flex: 1 1 200px; }
+
+/* =========================================
+   12. TOAST E RODAPÉ
+   ========================================= */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; translate: -50% calc(100% + 40px); opacity: 0;
+  padding: 12px 20px; border-radius: 999px; background: var(--preto); color: var(--bege);
+  font: 600 14px var(--texto); transition: translate .4s var(--suave), opacity .3s; pointer-events: none;
+}
+.toast.on { translate: -50% 0; opacity: 1; }
+
+.rodape { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); text-align: center; font-size: 13px; color: var(--cinza); }
+.rodape a { color: var(--preto); font-weight: 600; display: inline-block; margin-top: 8px; }
+
+/* =========================================
+   13. ANIMAÇÃO DE ENTRADA (ao rolar a página)
+   ========================================= */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--suave), transform .7s var(--suave); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* =========================================
+   14. CELULARES PEQUENOS
+   ========================================= */
+@media (max-width: 420px) {
+  .destaque-livro { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 14px; padding: 20px 16px; }
+  .destaque-livro .trecho { font-size: 14px; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .chip .bola { width: 54px; height: 54px; }
+  .chips { gap: 10px; }
+  .gaveta .topo { grid-template-columns: 104px minmax(0, 1fr); }
+  .gaveta h3 { font-size: 22px; }
+}
+
+/* Quem pediu menos movimento no celular não vê animações */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

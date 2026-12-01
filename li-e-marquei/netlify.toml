@@ -1,0 +1,9 @@
+# Configuração do Netlify: o site é a própria pasta, sem build
+[build]
+  publish = "."
+
+# O livros.json sempre é conferido de novo, para livro novo aparecer na hora
+[[headers]]
+  for = "/livros.json"
+  [headers.values]
+    Cache-Control = "no-cache"
