@@ -38,5 +38,15 @@
     "link": "https://link.amazon/B05uyEyV3",
     "categorias": ["indicacoes"],
     "data": "2026-12-01"
-  }
+  },
+  {
+  "id": "o-poder-do-agora",
+  "titulo": "O Poder do Agora",
+  "autor": "Eckhart Tolle",
+  "trecho": "Enquanto você lamenta o passado e se preocupa com o futuro, a vida acontece agora. Aprenda a valorizar o presente.",
+  "capa": "capas/o-poder-do-agora.jpg",
+  "link": "https://link.amazon/B0j6piF2o",
+  "categorias": ["indicacoes"],
+  "data": "2026-12-01"
+}
 ]
